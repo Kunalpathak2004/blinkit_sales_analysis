@@ -41,13 +41,13 @@ st.dataframe(df.isnull().sum())
 # Data Cleaning step
 
 # now we handle those two misssing values
-st.header("Data Cleaning")
+# st.header("Data Cleaning")
 df["Item_Weight"] = df["Item_Weight"].fillna(df["Item_Weight"].mean()) ## this will add the mean of all values in the item weight
 df["Outlet_Size"] = df["Outlet_Size"].fillna(df["Outlet_Size"].mode()[0]) ## Finds the most frequently occurring value and then return a series
 
 df.drop_duplicates(inplace=True) # now we will drop duplicate values
 print(df.isnull().sum())
-st.dataframe(df.isnull().sum())
+
 
 # the dataset is cleaned now we will begin the EDA
 st.sidebar.title("EDA Navigation")
@@ -56,11 +56,47 @@ eda_section = st.sidebar.selectbox(
     "Select Analysis",
     [
         "Overview",
+        "Data Cleaning",
         "Sales Distribution",
         "Category Performance",
         "Pricing Analysis",
         "Outlet Analysis"
     ]
 )
+st.write("Selected:", eda_section)
 
-# 1) we will begin with the overview of the
+
+# 1) we will begin with the overview of the dataset
+# the KPIs generated for this are total_sales,avg_sales,total_products,total_outlets,avg_sales_perOutlet
+total_sales = df["Item_Outlet_Sales"].sum()
+avg_sales = df["Item_Outlet_Sales"].mean()
+total_products = df["Item_Identifier"].nunique()
+total_outlets = df["Outlet_Identifier"].nunique()
+avg_sales_perOutlet = (
+    df.groupby("Outlet_Identifier")["Item_Outlet_Sales"]
+    .sum()
+    .mean()
+)
+
+if eda_section == "Overview":
+    st.write("Overview section rendered")
+    st.header("Business Overview")
+
+    col1,col2,col3,col4 = st.columns(4)
+    col1.metric("Total Sales", f"{total_sales:,.0f}")
+    col2.metric("Avg Product Sales", f"{avg_sales:,.0f}")
+    col3.metric("Total Products", total_products)
+    col4.metric("Total Outlets", total_outlets)
+
+    st.markdown('''
+                Insight:
+                The dataset provode the total and average sales of the
+
+''')
+    
+elif eda_section == "Data Cleaning":
+    st.header = "Data Cleaning"
+    st.dataframe(df.isnull().sum())
+    st.markdown('''
+                "This is showing the cleaning part of the dataset where the missing values are handled and duplicate items are removed
+                "''')
