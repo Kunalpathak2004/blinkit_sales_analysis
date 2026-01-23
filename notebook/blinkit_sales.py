@@ -95,8 +95,17 @@ if eda_section == "Overview":
 ''')
     
 elif eda_section == "Data Cleaning":
-    st.header = "Data Cleaning"
+    st.header("Data Cleaning")
     st.dataframe(df.isnull().sum())
     st.markdown('''
                 "This is showing the cleaning part of the dataset where the missing values are handled and duplicate items are removed
                 "''')
+elif eda_section == "Sales Distribution":
+    st.header("Sales Distribution")
+
+    fig, ax = plt.subplots()
+    sns.histplot(df["Item_Outlet_Sales"], bins=30, ax=ax)
+    ax.set_xlabel("Sales")
+    ax.set_ylabel("Number of Products")
+
+    st.pyplot(fig)
