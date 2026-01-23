@@ -25,11 +25,15 @@ df = load_data()
 # df = pd.read_csv("D:\Blinkit_Sales_Analysis\data\data.csv")
 st.title("Blinkit Sales Analytics")
 st.header("Data Overview")
+st.subheader("Sample Records")
 print(df.head())
 st.dataframe(df.head())
 
+st.subheader("Dataset Structure")
 print(df.info())
 st.write(df.dtypes)
+
+st.subheader("Describing the data")
 print(df.describe())
 st.dataframe(df.head())
 
