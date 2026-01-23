@@ -23,7 +23,6 @@ def load_data():
 
 df = load_data()
 # df = pd.read_csv("D:\Blinkit_Sales_Analysis\data\data.csv")
-st.title("Blinkit Sales Analytics")
 st.header("Data Overview")
 st.subheader("Sample Records")
 print(df.head())
@@ -35,10 +34,10 @@ st.write(df.dtypes)
 
 st.subheader("Describing the data")
 print(df.describe())
-st.dataframe(df.head())
+st.dataframe(df.describe())
 
 print(df.isnull().sum()) ## we found two missing values
-st.dataframe(df.isnull().sum())
+# st.dataframe(df.isnull().sum())
 
 
 
