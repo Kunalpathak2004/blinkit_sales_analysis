@@ -80,6 +80,12 @@ avg_sales_perOutlet = (
     .sum()
     .mean()
 )
+category_sales = (
+    df.groupby("Item_Type")["Item_Outlet_Sales"]
+    .sum()
+    .sort_values(ascending=False))
+
+top_category = category_sales.head(10)
 
 if eda_section == "Overview":
     st.write("Overview section rendered")
@@ -112,3 +118,18 @@ elif eda_section == "Sales Distribution":
     ax.set_ylabel("Number of Products")
 
     st.pyplot(fig)
+    st.markdown('''The above graph shows the distribution of Sales in blinkit. It shows the number of products reaching the particular sales range and what is the volume of those products''')
+
+elif eda_section == "Category Performance":
+    st.header("Product Performance by Category of Product")
+
+    fig, ax = plt.subplots(figsize = (10,5))
+    sns.barplot(
+        x = top_category.value,
+        y = top_category.index
+    )
+    ax.set_xlabel("Sales of Product")
+    ax.set_ylabel("Category of Product")
+
+    st.pyplot(fig)
+    st.markdown('''The above barchart showcases the top 10 product categories based on their sales performance''')
