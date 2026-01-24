@@ -125,7 +125,7 @@ elif eda_section == "Category Performance":
 
     fig, ax = plt.subplots(figsize = (10,5))
     sns.barplot(
-        x = top_category.value,
+        x = top_category.values,
         y = top_category.index
     )
     ax.set_xlabel("Sales of Product")
