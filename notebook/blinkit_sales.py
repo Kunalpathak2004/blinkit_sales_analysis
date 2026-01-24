@@ -84,8 +84,31 @@ category_sales = (
     df.groupby("Item_Type")["Item_Outlet_Sales"]
     .sum()
     .sort_values(ascending=False))
+price_bins = [0, 100, 200, 500]
+price_labels = ["Low Price", "Mid Price", "High Price"]
 
+df["Price_Band"] = pd.cut(
+    df["Item_MRP"],
+    bins=price_bins,
+    labels=price_labels
+)
+
+item_price_category = df.groupby(
+    (["Item_Type", "Price_Band"])["Item_Outlet_Sales"]
+    .sum()
+    .sort_values(ascending=False)
+)
+item_price_outlet = df.groupby(
+    (["Outlet_Type", "Price_Band"])["Item_Outlet_Sales"]
+    .sum()
+)
+item_price_visibility = df.groupby(
+    ("Price Band")["Item_Visibility"]
+    .sum()
+    .sort_values(ascending=False)
+)
 top_category = category_sales.head(10)
+
 
 if eda_section == "Overview":
     st.write("Overview section rendered")
@@ -133,3 +156,32 @@ elif eda_section == "Category Performance":
 
     st.pyplot(fig)
     st.markdown('''The above barchart showcases the top 10 product categories based on their sales performance''')
+
+elif eda_section == "Pricing Analysis":
+    st.header("Pricing Analysis")
+
+    st.subheader("MRP vs Outlet sales of Item")
+    fig,ax = plt.subplots(figsize = (10,8))
+    sns.scatterplot(
+        data=df,
+        x = "Item_MRP",
+        y = "Item_Outlet_Sales",
+        ax = ax
+    )
+    ax.set_xlabel("MRP of the Product")
+    ax.set_ylabel("Sales of the product")
+    st.pyplot(fig)
+    
+    st.subheader("MRP of Item vs Category of Item")
+    fig, ax = plt.subplots(figsize = (10,5))
+    sns.barplot(
+        data = df,
+        x = "Item_Type",
+        y = "Item_Outlet_sales",
+        estimator = sum,
+        ax=ax
+        
+    )
+    ax.set_xlabel("Type of Product")
+    ax.set_ylabel("Sales of Product")
+    st.pyplot(fig)
