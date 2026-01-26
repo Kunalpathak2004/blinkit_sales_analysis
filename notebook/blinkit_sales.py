@@ -244,7 +244,7 @@ elif eda_section == "Pricing Analysis":
     1) The Sales of the product based on their MRP,From this we get to know whether people are buying more expensive items or non-expensive and how many of such items are performing well
     2) The Sales of the item based on their Type,getting to know which type of item is performing best and making more profits"''')
 
-elif eda_section = "Visibility Aanalysis":
+elif eda_section ==  "Visibility Aanalysis":
     st.header("Visibility Analysis")
     st.subheader("MRP of Item vs Visibility of Item")
     visibility_price_df = item_price_visibility.reset_index()
