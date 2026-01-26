@@ -282,8 +282,8 @@ elif eda_section == "Outlet Analysis":
         y = "Item_Outlet_Sales",
         ax=ax
     )
-    ax.set_xlabel("Location of the Outlet")
+    ax.set_xlabel("Location tiers of the Outlet")
     ax.set_ylabel("Sales of the Item on Outlets")
     plt.tight_layout()
     st.pyplot(fig)
-    st.markdown('''"This analysis tells about how much are the different outlets contributing in sales of the products"''')
+    st.markdown('''"This analysis tells about how much are the different city tier location outlets contributing in sales of the products"''')
