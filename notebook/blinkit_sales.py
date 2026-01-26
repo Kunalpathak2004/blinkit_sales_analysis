@@ -228,11 +228,10 @@ elif eda_section == "Pricing Analysis":
     category_price_df = item_price_category.reset_index()
     fig, ax = plt.subplots(figsize = (10,5))
     sns.barplot(
-        data = df,
+        data = category_price_df,
         x = "Item_Type",
-        y = "Item_Outlet_sales",
+        y = "Item_Outlet_Sales",
         hue = "Price_Band",
-        estimator = sum,
         ax=ax
         
     )
@@ -244,11 +243,10 @@ elif eda_section == "Pricing Analysis":
     visibility_price_df = item_price_visibility.reset_index()
     fig, ax = plt.subplots(figsize = (10,5))
     sns.barplot(
-        data = df,
+        data = visibility_price_df,
         x = "Item_Type",
         y = "Item_Visibility",
         hue = "Price_Band",
-        estimator = sum,
         ax=ax
         
     )
