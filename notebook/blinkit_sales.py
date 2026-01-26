@@ -273,7 +273,7 @@ elif eda_section ==  "Visibility Analysis":
     st.markdown('''From the above analysis we get to know that the Products with different Price Ranges are how much visible to the users''')
 
 elif eda_section == "Outlet Analysis":
-    st.header("Performance of Outtlets based on their Sales")
+    st.header("Performance of Outlets based on their Sales")
     
     fig,ax = plt.subplots(figsize = (14,6))
     sns.barplot(
