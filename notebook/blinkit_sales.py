@@ -71,8 +71,8 @@ if "Price_Band" not in df.columns:
     
     price_bins.append(max_mrp + 1)
     price_bins = sorted(set(price_bins))
-    price_labels = 
-    ["Low Price", 
+    price_labels = [
+    "Low Price", 
     "Mid Price", 
     "High Price", 
     "Premium"] [:len(price_bins - 1)]
