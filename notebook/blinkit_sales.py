@@ -185,3 +185,17 @@ elif eda_section == "Pricing Analysis":
     ax.set_xlabel("Type of Product")
     ax.set_ylabel("Sales of Product")
     st.pyplot(fig)
+
+    st.subheader("MRP of Item vs Visibility of Item")
+    fig, ax = plt.subplots(figsize = (10,5))
+    sns.barplot(
+        data = df,
+        x = "Item_Type",
+        y = "Item_Visibility",
+        estimator = sum,
+        ax=ax
+        
+    )
+    ax.set_xlabel("Type of Product")
+    ax.set_ylabel("Visibility of Product")
+    st.pyplot(fig)
