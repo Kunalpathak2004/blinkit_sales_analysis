@@ -115,7 +115,7 @@ item_price_visibility = (
 top_category = category_sales.head(10)
 
 outlet_sales = (
-    df.groupby(["Outlet_Type","Outlet_Location_Type"])["Item_Outlet_Sales "]
+    df.groupby(["Outlet_Type","Outlet_Location_Type"])["Item_Outlet_Sales"]
     .sum()
     .sort_values(ascending=False)
     .head(10)
