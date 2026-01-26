@@ -86,12 +86,12 @@ category_sales = (
     .sort_values(ascending=False))
 
 item_price_category = df.groupby(
-    (["Item_Type", "Price_Band"]))["Item_Outlet_Sales"]
-    .sum()
+    (["Item_Type", "Price_Band"]))
+    ["Item_Outlet_Sales"].sum()
 
 item_price_outlet = df.groupby(
-    (["Outlet_Type", "Price_Band"]))["Item_Outlet_Sales"]
-    .sum()
+    (["Outlet_Type", "Price_Band"]))
+    ["Item_Outlet_Sales"].sum()
 
 item_price_visibility = df.groupby(
     (["Outlet_Type","Price_Band"])
