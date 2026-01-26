@@ -75,7 +75,7 @@ if "Price_Band" not in df.columns:
     "Low Price", 
     "Mid Price", 
     "High Price", 
-    "Premium"] [:len(price_bins - 1)]
+    "Premium"] [:len(price_bins) - 1]
 
     df["Price_Band"] = pd.cut(
         df["Item_MRP"],
