@@ -227,7 +227,7 @@ elif eda_section == "Pricing Analysis":
     
     st.subheader("MRP of Item vs Category of Item")
     category_price_df = item_price_category.reset_index()
-    fig, ax = plt.subplots(figsize = (10,5))
+    fig, ax = plt.subplots(figsize = (14,6))
     sns.barplot(
         data = category_price_df,
         x = "Item_Type",
@@ -238,17 +238,19 @@ elif eda_section == "Pricing Analysis":
     )
     ax.set_xlabel("Type of Product")
     ax.set_ylabel("Sales of Product")
+    plt.xticks(rotation=45, ha="right")
+    plt.tight_layout()
     st.pyplot(fig)
 
     st.markdown('''"The Pricing Analysis shows us two different things:
     1) The Sales of the product based on their MRP,From this we get to know whether people are buying more expensive items or non-expensive and how many of such items are performing well
     2) The Sales of the item based on their Type,getting to know which type of item is performing best and making more profits"''')
 
-elif eda_section ==  "Visibility Aanalysis":
+elif eda_section ==  "Visibility Analysis":
     st.header("Visibility Analysis")
     st.subheader("MRP of Item vs Visibility of Item")
     visibility_price_df = item_price_visibility.reset_index()
-    fig, ax = plt.subplots(figsize = (10,5))
+    fig, ax = plt.subplots(figsize = (14,6))
     sns.barplot(
         data = visibility_price_df,
         x = "Price_Band",
@@ -258,5 +260,6 @@ elif eda_section ==  "Visibility Aanalysis":
     )
     ax.set_xlabel("Price Range of Product")
     ax.set_ylabel("Average Visibility of Product")
+    plt.tight_layout()
     st.pyplot(fig)
     st.markdown('''"From the above analysis we get to know that the Products with different Price Ranges are how much visible to the users"''')
