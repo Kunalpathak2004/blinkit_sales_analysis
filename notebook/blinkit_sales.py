@@ -63,9 +63,19 @@ print(df.isnull().sum())
 # the dataset is cleaned now we will begin the EDA
 if "Price_Band" not in df.columns:
     max_mrp = df["Item_MRP"].max()
+
+    price_bins = [0, 100, 200]
+
+    if max_mrp>200:
+        price_bins.append(500)
     
-    price_bins = [0, 100, 200, 500, max_mrp + 1]
-    price_labels = ["Low Price", "Mid Price", "High Price", "Premium"]
+    price_bins.append(max_mrp + 1)
+    price_bins = sorted(set(price_bins))
+    price_labels = 
+    ["Low Price", 
+    "Mid Price", 
+    "High Price", 
+    "Premium"] [:len(price_bins - 1)]
 
     df["Price_Band"] = pd.cut(
         df["Item_MRP"],
