@@ -249,9 +249,9 @@ elif eda_section == "Pricing Analysis":
     plt.tight_layout()
     st.pyplot(fig)
 
-    st.markdown('''"The Pricing Analysis shows us two different things:
+    st.markdown('''The Pricing Analysis shows us two different things:
     1) The Sales of the product based on their MRP,From this we get to know whether people are buying more expensive items or non-expensive and how many of such items are performing well
-    2) The Sales of the item based on their Type,getting to know which type of item is performing best and making more profits"''')
+    2) The Sales of the item based on their Type,getting to know which type of item is performing best and making more profits''')
 
 
 elif eda_section ==  "Visibility Analysis":
@@ -270,7 +270,7 @@ elif eda_section ==  "Visibility Analysis":
     ax.set_ylabel("Average Visibility of Product")
     plt.tight_layout()
     st.pyplot(fig)
-    st.markdown('''"From the above analysis we get to know that the Products with different Price Ranges are how much visible to the users"''')
+    st.markdown('''From the above analysis we get to know that the Products with different Price Ranges are how much visible to the users''')
 
 elif eda_section == "Outlet Analysis":
     st.header("Performance of Outtlets based on their Sales")
@@ -286,4 +286,4 @@ elif eda_section == "Outlet Analysis":
     ax.set_ylabel("Sales of the Item on Outlets")
     plt.tight_layout()
     st.pyplot(fig)
-    st.markdown('''"This analysis tells about how much are the different city tier location outlets contributing in sales of the products"''')
+    st.markdown('''This analysis tells about how much are the different city tier location outlets contributing in sales of the products''')
