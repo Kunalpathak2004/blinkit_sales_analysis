@@ -115,11 +115,12 @@ item_price_visibility = (
 top_category = category_sales.head(10)
 
 outlet_sales = (
-    df.groupby(["Outlet_Type ","Outlet_Location_Type"])["Item_Outlet_Sales "]
+    df.groupby(["Outlet_Type","Outlet_Location_Type"])["Item_Outlet_Sales "]
     .sum()
     .sort_values(ascending=False)
+    .head(10)
 )
-
+outlet_sales_df = outlet_sales.reset_index()
 
 st.sidebar.title("EDA Navigation")
 
@@ -276,7 +277,7 @@ elif eda_section == "Outlet Analysis":
     
     fig,ax = plt.subplots(figsize = (14,6))
     sns.barplot(
-        data = outlet_sales,
+        data = outlet_sales_df,
         x = "Outlet_Location_Type",
         y = "Item_Outlet_Sales",
         ax=ax
@@ -285,3 +286,4 @@ elif eda_section == "Outlet Analysis":
     ax.set_ylabel("Sales of the Item on Outlets")
     plt.tight_layout()
     st.pyplot(fig)
+    st.markdown('''"This analysis tells about how much are the different outlets contributing in sales of the products"''')
