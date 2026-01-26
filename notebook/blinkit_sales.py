@@ -125,6 +125,7 @@ eda_section = st.sidebar.selectbox(
         "Sales Distribution",
         "Category Performance",
         "Pricing Analysis",
+        "Visibility Analysis",
         "Outlet Analysis"
     ]
 )
@@ -239,17 +240,23 @@ elif eda_section == "Pricing Analysis":
     ax.set_ylabel("Sales of Product")
     st.pyplot(fig)
 
+    st.markdown('''"The Pricing Analysis shows us two different things:
+    1) The Sales of the product based on their MRP,From this we get to know whether people are buying more expensive items or non-expensive and how many of such items are performing well
+    2) The Sales of the item based on their Type,getting to know which type of item is performing best and making more profits"''')
+
+elif eda_section = "Visibility Aanalysis":
+    st.header("Visibility Analysis")
     st.subheader("MRP of Item vs Visibility of Item")
     visibility_price_df = item_price_visibility.reset_index()
     fig, ax = plt.subplots(figsize = (10,5))
     sns.barplot(
         data = visibility_price_df,
-        x = "Item_Type",
+        x = "Price_Band",
         y = "Item_Visibility",
-        hue = "Price_Band",
         ax=ax
         
     )
-    ax.set_xlabel("Type of Product")
-    ax.set_ylabel("Visibility of Product")
+    ax.set_xlabel("Price Range of Product")
+    ax.set_ylabel("Average Visibility of Product")
     st.pyplot(fig)
+    st.markdown('''"From the above analysis we get to know that the Products with different Price Ranges are how much visible to the users"''')
