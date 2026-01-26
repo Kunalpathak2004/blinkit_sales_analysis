@@ -51,8 +51,55 @@ df["Outlet_Size"] = df["Outlet_Size"].fillna(df["Outlet_Size"].mode()[0]) ## Fin
 df.drop_duplicates(inplace=True) # now we will drop duplicate values
 print(df.isnull().sum())
 
+# price_bins = [0, 100, 200, 500]
+# price_labels = ["Low Price", "Mid Price", "High Price"]
+
+# df["Price_Band"] = pd.cut(
+#     df["Item_MRP"],
+#     bins=price_bins,
+#     labels=price_labels
+# )
 
 # the dataset is cleaned now we will begin the EDA
+if "Price_Band" not in df.columns:
+    price_bins = [0, 100, 200, 500, df["Item_MRP"].max()]
+    price_labels = ["Low Price", "Mid Price", "High Price", "Premium"]
+
+    df["Price_Band"] = pd.cut(
+        df["Item_MRP"],
+        bins=price_bins,
+        labels=price_labels,
+        include_lowest=True
+    )
+total_sales = df["Item_Outlet_Sales"].sum()
+avg_sales = df["Item_Outlet_Sales"].mean()
+total_products = df["Item_Identifier"].nunique()
+total_outlets = df["Outlet_Identifier"].nunique()
+avg_sales_perOutlet = (
+    df.groupby("Outlet_Identifier")["Item_Outlet_Sales"]
+    .sum()
+    .mean()
+)
+category_sales = (
+    df.groupby("Item_Type")["Item_Outlet_Sales"]
+    .sum()
+    .sort_values(ascending=False))
+
+item_price_category = df.groupby(
+    (["Item_Type", "Price_Band"]))["Item_Outlet_Sales"]
+    .sum()
+
+item_price_outlet = df.groupby(
+    (["Outlet_Type", "Price_Band"]))["Item_Outlet_Sales"]
+    .sum()
+
+item_price_visibility = df.groupby(
+    (["Outlet_Type","Price_Band"])
+)["Item_Visibility"].mean()
+
+top_category = category_sales.head(10)
+
+
 st.sidebar.title("EDA Navigation")
 
 eda_section = st.sidebar.selectbox(
@@ -71,43 +118,33 @@ st.write("Selected:", eda_section)
 
 # 1) we will begin with the overview of the dataset
 # the KPIs generated for this are total_sales,avg_sales,total_products,total_outlets,avg_sales_perOutlet
-total_sales = df["Item_Outlet_Sales"].sum()
-avg_sales = df["Item_Outlet_Sales"].mean()
-total_products = df["Item_Identifier"].nunique()
-total_outlets = df["Outlet_Identifier"].nunique()
-avg_sales_perOutlet = (
-    df.groupby("Outlet_Identifier")["Item_Outlet_Sales"]
-    .sum()
-    .mean()
-)
-category_sales = (
-    df.groupby("Item_Type")["Item_Outlet_Sales"]
-    .sum()
-    .sort_values(ascending=False))
-price_bins = [0, 100, 200, 500]
-price_labels = ["Low Price", "Mid Price", "High Price"]
+# total_sales = df["Item_Outlet_Sales"].sum()
+# avg_sales = df["Item_Outlet_Sales"].mean()
+# total_products = df["Item_Identifier"].nunique()
+# total_outlets = df["Outlet_Identifier"].nunique()
+# avg_sales_perOutlet = (
+#     df.groupby("Outlet_Identifier")["Item_Outlet_Sales"]
+#     .sum()
+#     .mean()
+# )
+# category_sales = (
+#     df.groupby("Item_Type")["Item_Outlet_Sales"]
+#     .sum()
+#     .sort_values(ascending=False))
+# if "Price_Band" not in df.columns:
+#     price_bins = [0, 100, 200, 500, df["Item_MRP"].max()]
+#     price_labels = ["Low Price", "Mid Price", "High Price", "Premium"]
 
-df["Price_Band"] = pd.cut(
-    df["Item_MRP"],
-    bins=price_bins,
-    labels=price_labels
-)
+#     df["Price_Band"] = pd.cut(
+#         df["Item_MRP"],
+#         bins=price_bins,
+#         labels=price_labels,
+#         include_lowest=True
+#     )
 
-item_price_category = df.groupby(
-    (["Item_Type", "Price_Band"])["Item_Outlet_Sales"]
-    .sum()
-    .sort_values(ascending=False)
-)
-item_price_outlet = df.groupby(
-    (["Outlet_Type", "Price_Band"])["Item_Outlet_Sales"]
-    .sum()
-)
-item_price_visibility = df.groupby(
-    ("Price Band")["Item_Visibility"]
-    .sum()
-    .sort_values(ascending=False)
-)
-top_category = category_sales.head(10)
+
+
+
 
 
 if eda_section == "Overview":
@@ -173,11 +210,13 @@ elif eda_section == "Pricing Analysis":
     st.pyplot(fig)
     
     st.subheader("MRP of Item vs Category of Item")
+    category_price_df = item_price_category.reset_index()
     fig, ax = plt.subplots(figsize = (10,5))
     sns.barplot(
         data = df,
         x = "Item_Type",
         y = "Item_Outlet_sales",
+        hue = "Price_Band",
         estimator = sum,
         ax=ax
         
@@ -187,11 +226,13 @@ elif eda_section == "Pricing Analysis":
     st.pyplot(fig)
 
     st.subheader("MRP of Item vs Visibility of Item")
+    visibility_price_df = item_price_visibility.reset_index()
     fig, ax = plt.subplots(figsize = (10,5))
     sns.barplot(
         data = df,
         x = "Item_Type",
         y = "Item_Visibility",
+        hue = "Price_Band",
         estimator = sum,
         ax=ax
         
